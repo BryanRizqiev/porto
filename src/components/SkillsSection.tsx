@@ -62,18 +62,6 @@ export default function SkillsSection({ data }: Props) {
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8 border-t border-ink/10 pt-5">
-              <h3 className="font-mono text-xs text-ink-mute">Skala</h3>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
-                {levels.map((level) => (
-                  <li key={level} className="flex items-center gap-2.5 font-mono text-xs text-ink-soft">
-                    <Meter level={level} />
-                    {level}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </div>
