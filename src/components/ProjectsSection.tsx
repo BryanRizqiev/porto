@@ -20,7 +20,7 @@ export default function ProjectsSection({ data }: Props) {
                   primary ? 'float-hover hover:bg-white/55' : ''
                 }`}
               >
-                <p className="font-mono text-xs text-ink-mute">{project.role}</p>
+                <p className="font-mono text-xs text-ink-mute">{project.org}</p>
 
                 <h3 className="mt-5 font-serif text-[2rem] leading-[1.05] text-ink sm:text-[2.25rem]">
                   {primary ? (

@@ -4,7 +4,7 @@ type ProjectLink = { label: string; url: string };
 
 type Project = {
   name: string;
-  role: string; // proyek tim: "Tim · peran: …" (bagian yang dikerjakan sendiri)
+  org: string; // tempat kerja, atau "Proyek pribadi"
   description: string;
   tags: string[];
   links: ProjectLink[]; // link pertama = tujuan klik kartu
@@ -14,7 +14,7 @@ type Project = {
 const projects: Project[] = [
   {
     name: "TimKita",
-    role: "Solo · web, Android, iOS",
+    org: "PT Abdullah Kreatif Marketing",
     description: "HRIS untuk absensi, cuti, lembur, dan payroll. Karyawan absen lewat aplikasi dengan selfie, GPS, dan validasi wajah. Gaji dihitung lengkap dengan PPh 21 dan BPJS, slipnya terbit dalam PDF.",
     tags: ["Nuxt 4", "Vue 3", "Prisma", "MariaDB", "Flutter", "Firebase"],
     links: [
@@ -25,28 +25,28 @@ const projects: Project[] = [
   },
   {
     name: "AKM Finance",
-    role: "Tim · fondasi, pembelian, penjualan, marketplace",
+    org: "PT Abdullah Kreatif Marketing",
     description: "Aplikasi keuangan PT Abdullah Kreatif Marketing untuk akuntansi, pembelian, penjualan, persediaan, pajak, dan laporan. Pesanan Shopee, TikTok Shop, Lazada, dan Blibli tercatat otomatis sebagai faktur penjualan.",
     tags: ["Go", "Goravel", "PostgreSQL", "Vue 3", "Nuxt UI", "GitHub Actions"],
     links: [{ label: "duzigroup.com", url: "https://duzigroup.com" }],
   },
   {
     name: "Duzi WMS",
-    role: "Tim · peran: integrasi HRIS & laporan",
+    org: "PT Abdullah Kreatif Marketing",
     description: "Sistem gudang internal Duzi untuk stok, barang masuk dan keluar, scan barcode, dan retur. Jadwal shift petugas gudang tersinkron dengan TimKita.",
     tags: ["Laravel 12", "React 19", "TanStack", "MySQL"],
     links: [{ label: "wms.duzi.live", url: "https://wms.duzi.live" }],
   },
   {
     name: "Duzi Official Store",
-    role: "Tim · kontributor",
+    org: "PT Abdullah Kreatif Marketing",
     description: "Toko online resmi Duzi dengan katalog, checkout, ongkir kurir, dan COD. Admin mengelola produk, promosi, pesanan, dan halaman promo.",
     tags: ["Go", "Gin", "MySQL", "Vue 3"],
     links: [{ label: "duzigroup.id", url: "https://duzigroup.id" }],
   },
   {
     name: "Backup App",
-    role: "Proyek pribadi",
+    org: "Proyek pribadi",
     description: "Backup server otomatis ke Google Drive dengan kompresi zstd dan enkripsi. Satu binary Rust, lengkap dengan dashboard dan CLI restore.",
     tags: ["Rust", "Askama", "HTMX", "PostgreSQL", "Google Drive API"],
     links: [],
@@ -54,7 +54,7 @@ const projects: Project[] = [
   },
   {
     name: "Siabjoyo Absensi Pasar Joyoboyo",
-    role: "Perumda Pasar Joyoboyo",
+    org: "Perumda Pasar Joyoboyo",
     description: "Absensi karyawan Perumda Pasar Joyoboyo yang terhubung dengan aplikasi mobile. Admin bisa memantau lokasi karyawan secara realtime.",
     tags: ["PHP", "Laravel", "MySQL", "Tailwind CSS", "Firebase", "Golang", "WebSocket"],
     links: [{ label: "siabjoyo.kedirikota.go.id", url: "https://siabjoyo.kedirikota.go.id" }],
