@@ -1,106 +1,78 @@
-import type { portfolioData } from '../data/portfolioData'
+import type { PortfolioData } from '../data/portfolioData'
+import { SectionHeader } from './ui'
 
-type Props = { data: typeof portfolioData }
+type Props = { data: PortfolioData }
 
 type Level = 'Dasar' | 'Menengah' | 'Mahir' | 'Sangat Mahir'
 
-const levelConfig: Record<Level, { dots: number; badge: string }> = {
-  'Dasar': { dots: 1, badge: 'bg-gray-100 text-gray-600' },
-  'Menengah': { dots: 2, badge: 'bg-blue-50 text-blue-600' },
-  'Mahir': { dots: 3, badge: 'bg-violet-50 text-violet-700' },
-  'Sangat Mahir': { dots: 4, badge: 'bg-green-50 text-green-700' },
+const levels: Level[] = ['Dasar', 'Menengah', 'Mahir', 'Sangat Mahir']
+
+function Meter({ level }: { level: Level }) {
+  const filled = levels.indexOf(level) + 1
+  return (
+    <span className="flex gap-1" role="img" aria-label={`${level}, ${filled} dari ${levels.length}`}>
+      {levels.map((_, i) => (
+        <span
+          key={i}
+          className={`h-1.5 w-5 rounded-full ${i < filled ? 'bg-cobalt' : 'bg-ink/10'}`}
+        />
+      ))}
+    </span>
+  )
 }
 
 export default function SkillsSection({ data }: Props) {
   return (
-    <section id="skills" className="py-14 bg-gray-50 border-t border-gray-200">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-8">
-          <span className="text-xs font-semibold tracking-widest text-violet-600 uppercase">Kompetensi</span>
-          <h2 className="text-2xl font-bold text-gray-900 mt-1">Keahlian</h2>
-        </div>
+    <section id="skills" className="px-5 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          title="Keahlian"
+          note={`${data.skills.length} keahlian inti · ${data.techTags.length} alat`}
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Skill Levels */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-            <div className="space-y-4">
-              {data.skills.map((skill) => {
-                const cfg = levelConfig[skill.level as Level]
-                return (
-                  <div key={skill.name} className="flex items-center gap-4">
-                    <span className="flex-1 text-sm font-medium text-gray-700">{skill.name}</span>
-                    <div className="flex items-center gap-2 w-44 flex-shrink-0">
-                      {/* 4-dot indicator */}
-                      <div className="flex gap-1">
-                        {[1, 2, 3, 4].map((d) => (
-                          <div
-                            key={d}
-                            className={`w-2.5 h-2.5 rounded-full border-2 transition-colors ${d <= cfg.dots
-                              ? 'border-violet-500 bg-violet-500'
-                              : 'border-gray-200 bg-transparent'
-                              }`}
-                          />
-                        ))}
-                      </div>
-                      <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${cfg.badge}`}>
-                        {skill.level}
-                      </span>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
+        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          <ul className="reveal glass float divide-y divide-ink/10 rounded-3xl px-6 py-2 sm:px-7">
+            {data.skills.map((skill) => (
+              <li key={skill.name} className="flex items-center justify-between gap-4 py-3.5">
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium text-ink">{skill.name}</span>
+                  <span className="mt-0.5 block font-mono text-xs text-ink-mute sm:hidden" aria-hidden="true">
+                    {skill.level}
+                  </span>
+                </span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className="hidden w-[5.5rem] text-right font-mono text-xs text-ink-mute sm:inline" aria-hidden="true">
+                    {skill.level}
+                  </span>
+                  <Meter level={skill.level as Level} />
+                </span>
+              </li>
+            ))}
+          </ul>
 
-          {/* Soft Skills + Benefit Info */}
-          <div className="flex flex-col gap-5">
-            {/* Soft Skills */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-gray-900 mb-4">Soft Skills</h3>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  { emoji: '🤝', label: 'Team Player', desc: 'Kolaborasi efektif' },
-                  { emoji: '💡', label: 'Problem Solving', desc: 'Analitis & kreatif' },
-                  { emoji: '⚡', label: 'Fast Learner', desc: 'Adaptif terhadap teknologi baru' },
-                  { emoji: '🗣️', label: 'Komunikasi', desc: 'Jelas & efektif' },
-                  { emoji: '🎯', label: 'Detail-oriented', desc: 'Kualitas kode tinggi' },
-                  { emoji: '📅', label: 'Manajemen Waktu', desc: 'Deadline terpenuhi' },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-start gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-violet-50 transition-colors"
-                  >
-                    <span className="text-lg">{item.emoji}</span>
-                    <div>
-                      <p className="text-xs font-semibold text-gray-800">{item.label}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
-                    </div>
-                  </div>
+          <div className="reveal glass float flex flex-col self-start rounded-3xl p-6 sm:p-7">
+            <h3 className="font-mono text-xs text-ink-mute">Tech stack</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {data.techTags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-ink/10 bg-white/50 px-3 py-1.5 text-sm text-ink"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 border-t border-ink/10 pt-5">
+              <h3 className="font-mono text-xs text-ink-mute">Skala</h3>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
+                {levels.map((level) => (
+                  <li key={level} className="flex items-center gap-2.5 font-mono text-xs text-ink-soft">
+                    <Meter level={level} />
+                    {level}
+                  </li>
                 ))}
-              </div>
-            </div>
-
-            {/* What I Offer */}
-            <div className="bg-gradient-to-br from-violet-600 to-indigo-700 rounded-2xl p-6 text-white">
-              <h3 className="text-sm font-semibold mb-4 opacity-90">Yang Saya Tawarkan</h3>
-              <div className="space-y-3">
-                {[
-                  'Kode bersih, terstruktur & terdokumentasi',
-                  'Performa aplikasi yang optimal',
-                  'Desain yang responsif & aksesibel',
-                  'Estimasi waktu yang akurat',
-                  'Komunikasi proaktif & transparan',
-                ].map((item) => (
-                  <div key={item} className="flex items-start gap-2.5">
-                    <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <p className="text-sm opacity-90">{item}</p>
-                  </div>
-                ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>

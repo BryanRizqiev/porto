@@ -1,68 +1,60 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const navItems = [
-  { label: 'Tentang', href: '#about' },
-  { label: 'Pengalaman', href: '#experience' },
-  { label: 'Proyek', href: '#projects' },
-  { label: 'Keahlian', href: '#skills' },
-  { label: 'Kontak', href: '#contact' },
+  { label: 'Tentang', id: 'about' },
+  { label: 'Pengalaman', id: 'experience' },
+  { label: 'Proyek', id: 'projects' },
+  { label: 'Keahlian', id: 'skills' },
+  { label: 'Kontak', id: 'contact' },
 ]
 
 export default function Navbar({ name }: { name: string }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
+  const [open, setOpen] = useState(false)
+
+  const parts = name.split(' ')
+  const shortName = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1]}` : name
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-
-      // Find active section
-      const sections = ['about', 'experience', 'projects', 'skills', 'contact']
-      for (const id of sections.reverse()) {
+    const onScroll = () => {
+      let current = ''
+      for (const { id } of navItems) {
         const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - 100) {
-          setActiveSection(id)
-          break
-        }
+        if (el && el.getBoundingClientRect().top <= 160) current = id
       }
+      setActive(current)
     }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-sm'
-          : 'bg-white/80 backdrop-blur-sm'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">
-            {name.charAt(0)}
-          </div>
-          <span className="font-semibold text-gray-900 text-sm">
-            {name.split(' ')[0]}
-          </span>
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <div className="glass glass-dense mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full pr-2 pl-5">
+        <a href="#top" className="font-serif text-[1.375rem] leading-none text-ink">
+          {shortName}
         </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 md:flex">
           {navItems.map((item) => {
-            const id = item.href.replace('#', '')
-            const isActive = activeSection === id
+            const isActive = active === item.id
             return (
               <a
-                key={item.href}
-                href={item.href}
-                className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? 'location' : undefined}
+                className={`rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 ${
                   isActive
-                    ? 'text-violet-600 bg-violet-50'
-                    : 'text-gray-600 hover:text-violet-600 hover:bg-gray-50'
+                    ? 'bg-white text-ink shadow-[0_1px_2px_rgb(18_20_24/0.08)]'
+                    : 'text-ink-soft hover:bg-white/55 hover:text-ink'
                 }`}
               >
                 {item.label}
@@ -71,43 +63,44 @@ export default function Navbar({ name }: { name: string }) {
           })}
         </nav>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <a
-            href="#contact"
-            className="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-indigo-600 rounded-lg hover:from-violet-700 hover:to-indigo-700 transition-all duration-200 shadow-sm hover:shadow-md"
-          >
-            Hubungi Saya
-          </a>
-        </div>
+        <a href="#contact" className="btn btn-ink hidden h-10 md:inline-flex">
+          Hubungi Saya
+        </a>
 
-        {/* Hamburger */}
         <button
-          className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-          onClick={() => setMenuOpen(!menuOpen)}
+          type="button"
+          className="grid size-10 place-items-center rounded-full text-ink hover:bg-white/60 md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
         >
-          <div className="w-5 flex flex-col gap-1">
-            <span className={`block h-0.5 bg-current transition-all ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-            <span className={`block h-0.5 bg-current transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block h-0.5 bg-current transition-all ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
-          </div>
+          <span className="relative block h-3 w-4">
+            <span className={`absolute left-0 h-px w-4 bg-current transition-all duration-200 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+            <span className={`absolute left-0 h-px w-4 bg-current transition-all duration-200 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+          </span>
         </button>
       </div>
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 pb-4">
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Navigasi utama"
+          className="glass glass-dense mx-auto mt-2 max-w-5xl rounded-3xl p-2 md:hidden"
+        >
           {navItems.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="block py-3 text-sm text-gray-700 hover:text-violet-600 border-b border-gray-50 last:border-0"
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => setOpen(false)}
+              className={`block rounded-2xl px-4 py-3 text-[15px] ${
+                active === item.id ? 'bg-white text-ink' : 'text-ink-soft hover:bg-white/60'
+              }`}
             >
               {item.label}
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   )

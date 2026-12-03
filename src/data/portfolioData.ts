@@ -1,16 +1,87 @@
 // Data portofolio - ganti dengan data Anda sendiri
+
+type ProjectLink = { label: string; url: string };
+
+type Project = {
+  name: string;
+  role: string; // proyek tim: "Tim · peran: …" (bagian yang dikerjakan sendiri)
+  description: string;
+  tags: string[];
+  links: ProjectLink[]; // link pertama = tujuan klik kartu
+  note?: string; // tampil kalau tidak ada link
+};
+
+const projects: Project[] = [
+  {
+    name: "TimKita",
+    role: "Solo · web, Android, iOS",
+    description: "HRIS untuk absensi, cuti, lembur, dan payroll. Karyawan absen lewat aplikasi dengan selfie, GPS, dan validasi wajah. Gaji dihitung lengkap dengan PPh 21 dan BPJS, slipnya terbit dalam PDF.",
+    tags: ["Nuxt 4", "Vue 3", "Prisma", "MariaDB", "Flutter", "Firebase"],
+    links: [
+      { label: "timkita.app", url: "https://timkita.app" },
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=id.co.akm.hris" },
+      { label: "App Store", url: "https://apps.apple.com/id/app/timkita/id6839010086" },
+    ],
+  },
+  {
+    name: "AKM Finance",
+    role: "Tim · fondasi, pembelian, penjualan, marketplace",
+    description: "Aplikasi keuangan PT Abdullah Kreatif Marketing untuk akuntansi, pembelian, penjualan, persediaan, pajak, dan laporan. Pesanan Shopee, TikTok Shop, Lazada, dan Blibli tercatat otomatis sebagai faktur penjualan.",
+    tags: ["Go", "Goravel", "PostgreSQL", "Vue 3", "Nuxt UI", "GitHub Actions"],
+    links: [{ label: "duzigroup.com", url: "https://duzigroup.com" }],
+  },
+  {
+    name: "Duzi WMS",
+    role: "Tim · peran: integrasi HRIS & laporan",
+    description: "Sistem gudang internal Duzi untuk stok, barang masuk dan keluar, scan barcode, dan retur. Jadwal shift petugas gudang tersinkron dengan TimKita.",
+    tags: ["Laravel 12", "React 19", "TanStack", "MySQL"],
+    links: [{ label: "wms.duzi.live", url: "https://wms.duzi.live" }],
+  },
+  {
+    name: "Duzi Official Store",
+    role: "Tim · kontributor",
+    description: "Toko online resmi Duzi dengan katalog, checkout, ongkir kurir, dan COD. Admin mengelola produk, promosi, pesanan, dan halaman promo.",
+    tags: ["Go", "Gin", "MySQL", "Vue 3"],
+    links: [{ label: "duzigroup.id", url: "https://duzigroup.id" }],
+  },
+  {
+    name: "Backup App",
+    role: "Proyek pribadi",
+    description: "Backup server otomatis ke Google Drive dengan kompresi zstd dan enkripsi. Satu binary Rust, lengkap dengan dashboard dan CLI restore.",
+    tags: ["Rust", "Askama", "HTMX", "PostgreSQL", "Google Drive API"],
+    links: [],
+    note: "Repo privat",
+  },
+  {
+    name: "Siabjoyo Absensi Pasar Joyoboyo",
+    role: "Perumda Pasar Joyoboyo",
+    description: "Absensi karyawan Perumda Pasar Joyoboyo yang terhubung dengan aplikasi mobile. Admin bisa memantau lokasi karyawan secara realtime.",
+    tags: ["PHP", "Laravel", "MySQL", "Tailwind CSS", "Firebase", "Golang", "WebSocket"],
+    links: [{ label: "siabjoyo.kedirikota.go.id", url: "https://siabjoyo.kedirikota.go.id" }],
+  },
+];
+
 export const portfolioData = {
   name: "Bryan Rizqi Prakosa",
   title: "Full Stack Developer",
+  tagline: "Membangun HRIS, sistem keuangan, dan aplikasi pemerintahan, dari API sampai aplikasi mobile.",
   location: "Kediri, Indonesia",
+  timezone: "WIB (UTC+7)",
   email: "bryanprakosa@gmail.com",
   phone: "0896-1824-9012",
   linkedin: "https://linkedin.com/in/bryan-rizqi-prakosa",
   github: "https://github.com/bryanrizqiev",
-  avatar: "BS",
-  avatarColor: "from-violet-600 to-indigo-600",
   photo: "./profile.jpeg", // kosongkan jika ingin pakai avatar inisial
-  bio: "Fullstack Developer dengan pengalaman profesional di bidang pengembangan aplikasi web, mencakup peran sebagai Backend Developer, Odoo Developer, dan Fullstack Developer. Berpengalaman mengembangkan sistem ERP, aplikasi pemerintahan, dan platform berbasis web. Menguasai JavaScript, PHP, Golang, Python, dan SQL, serta memiliki pemahaman yang baik dalam perancangan API, manajemen basis data, dan pengembangan sistem yang efisien.",
+  cv: "./cv.pdf",
+  availability: {
+    status: "Terbuka untuk kerja",
+    detail: ["Full-time", "Remote / Hybrid"],
+  },
+  stats: [
+    { value: "2+", label: "Tahun pengalaman" },
+    { value: "7+", label: "Proyek selesai" },
+  ],
+  bio: "Fullstack Programmer di PT Abdullah Kreatif Marketing. Membangun TimKita, HRIS untuk absensi sampai penggajian yang berjalan di web, Android, dan iOS. Mengembangkan AKM Finance, aplikasi keuangan perusahaan, dari fondasi backend dan frontend sampai modul pembelian, penjualan, dan integrasi marketplace. Sebelumnya membangun sistem informasi pasar di Perumda Pasar Joyoboyo dan sistem ERP berbasis Odoo.",
   skills: [
     { name: "PHP / Laravel", level: "Sangat Mahir" as const },
     { name: "Node.js", level: "Mahir" as const },
@@ -21,14 +92,27 @@ export const portfolioData = {
     { name: "Data Analyst / Data Scientist", level: "Menengah" as const },
     { name: "React / Vue", level: "Menengah" as const },
     { name: "Docker / DevOps", level: "Menengah" as const },
+    { name: "Nuxt", level: "Menengah" as const },
+    { name: "Flutter", level: "Menengah" as const },
+    { name: "Rust", level: "Menengah" as const },
   ],
   techTags: [
-    "PHP / Laravel", "Node.js", "Python", "Golang",
-    "PostgreSQL", "MySQL", "Redis", "Odoo",
-    "React / Vue", "Tailwind CSS", "Bootstrap",
-    "Linux", "Docker", "Firebase", "Git"
+    "PHP / Laravel", "Golang", "Node.js", "TypeScript", "Python",
+    "Vue / Nuxt", "React", "Flutter", "Rust", "Prisma",
+    "PostgreSQL", "MySQL / MariaDB", "Redis", "Odoo",
+    "Tailwind CSS", "Bootstrap", "Linux", "Docker",
+    "GitHub Actions", "Firebase", "Git"
   ],
   experience: [
+    {
+      company: "PT Abdullah Kreatif Marketing",
+      role: "Fullstack Programmer",
+      period: "Agustus 2026 – Sekarang",
+      type: "Full Time",
+      mode: "Onsite · Tulungagung",
+      description: "Membangun TimKita, HRIS web dan mobile untuk absensi, cuti, lembur, dan payroll. Mengembangkan AKM Finance, aplikasi keuangan perusahaan, dari fondasi sampai modul pembelian, penjualan, dan integrasi marketplace. Menambah fitur di sistem gudang dan toko online.",
+      tags: ["Go", "Goravel", "Nuxt", "Vue 3", "Prisma", "Flutter", "PostgreSQL", "Laravel", "React"],
+    },
     {
       company: "Perumda Pasar Joyoboyo",
       role: "Full Stack Developer",
@@ -37,8 +121,6 @@ export const portfolioData = {
       mode: "Onsite · Kediri",
       description: "Mengembangkan dan memelihara sistem informasi untuk manajemen pasar, termasuk sistem absensi, pembayaran digital, dan monitoring transaksi.",
       tags: ["PHP", "Laravel", "Golang", "WebSocket", "Firebase", "MySQL", "Tailwind CSS"],
-      icon: "PD",
-      color: "bg-green-100 text-green-700",
     },
     {
       company: "PT Adaptiv",
@@ -48,8 +130,6 @@ export const portfolioData = {
       mode: "Onsite · Kediri",
       description: "Mengembangkan sistem ERP menggunakan Odoo, termasuk kustomisasi modul, dan integrasi dengan sistem lain.",
       tags: ["Odoo", "PostgreSQL", "Python", "JavaScript", "Telegram Bot"],
-      icon: "AD",
-      color: "bg-cyan-100 text-cyan-700",
     },
     {
       company: "Endavor.id",
@@ -57,58 +137,17 @@ export const portfolioData = {
       period: "Juni 2024 – November 2024",
       type: "Freelance",
       mode: "Remote · Surabaya",
-      description: "Mengembangkan berbagai aplikasi pos dan sistem informasi sekolah serta membuat fitur akuntantsi di sistem informasi sekolah.",
-      tags: ["PHP", "Laravel", "MySQL", "Bootstrap", "Typescript", "Node.js", "Express.js"],
-      icon: "EI",
-      color: "bg-purple-100 text-purple-700",
+      description: "Mengembangkan berbagai aplikasi POS dan sistem informasi sekolah, serta membuat fitur akuntansi di sistem informasi sekolah.",
+      tags: ["PHP", "Laravel", "MySQL", "Bootstrap", "TypeScript", "Node.js", "Express.js"],
     },
   ],
-  projects: [
-    {
-      name: "E-Pelayanan Perumda Pasar Joyoboyo",
-      description: "Sistem informasi untuk penarikan jasa pelayanan dan biaya administrasi kios pasar, ada tiga role utama yaitu admin, petugas, dan pedagang. Aplikasi ini terhubung dengan aplikasi mobile via REST API.",
-      tags: ["PHP", "Laravel", "MySQL", "Tailwind CSS"],
-      link: "https://sidapajoyoboyo.kedirikota.go.id",
-      stars: 142,
-      color: "from-violet-500 to-purple-600",
-      icon: "🛍️",
-    },
-    {
-      name: "Siabjoyo Absensi Pasar Joyoboyo",
-      description: "Sistem absensi dan monitoring karyawan. Aplikasi ini terhubung dengan aplikasi mobile, fitur yang cukup saya banggakan adalah realtime location monitoring dimana admin aplikasi web dapat memantau lokasi karyawan saat bekerja.",
-      tags: ["PHP", "Laravel", "MySQL", "Tailwind CSS", "Firebase", "GoLang", "WebSocket"],
-      link: "https://siabjoyo.kedirikota.go.id",
-      stars: 89,
-      color: "from-indigo-500 to-blue-600",
-      icon: "📍",
-    },
-    {
-      name: "FMI (Forum Manajemen Indonesia)",
-      description: "Sistem manajemen keanggotaan dan event organisasi FMI. FMI merupakan wadah berkumpulnya pendidik, mahasiswa, praktisi, dan profesional di bidang Manajemen Bisnis untuk menyamakan visi dan misi guna pengembangan ilmu manajemen di pendidikan tinggi.",
-      tags: ["Python", "Odoo", "PostgreSQL"],
-      link: "https://fmi.or.id",
-      stars: 203,
-      color: "from-purple-500 to-pink-600",
-      icon: "👥",
-    },
-    {
-      name: "Bot Telegram",
-      description: "Aplikasi bot telegram yang digunakan untuk membantu produktivitas karyawan di PT Adaptiv. Bot ini terhubung dengan sistem Odoo untuk menyimpan data dan terhubung dengan Gitlab untuk produktivitas dalam development.",
-      tags: ["Python", "Odoo", "PostgreSQL", "Telegram"],
-      link: "",
-      stars: 317,
-      color: "from-blue-500 to-cyan-600",
-      icon: "🤖",
-    },
-  ],
+  projects,
   education: [
     {
       school: "Universitas Nusantara PGRI Kediri",
       major: "Teknik Informatika",
       period: "2021 – 2025",
       gpa: "3.88",
-      icon: "UNP",
-      color: "bg-blue-100 text-blue-700",
       link: "https://drive.google.com/file/d/1kFWDFJ-z2Q_K2UieOgzdL-qOvI7mgBFw/view",
     },
   ],
@@ -119,3 +158,5 @@ export const portfolioData = {
     { name: "Devops", issuer: "Dicoding", year: "2023", link: "https://www.dicoding.com/certificates/MRZMQ6J0KPYQ" },
   ],
 };
+
+export type PortfolioData = typeof portfolioData;

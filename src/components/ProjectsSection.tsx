@@ -1,68 +1,71 @@
-import type { portfolioData } from '../data/portfolioData'
+import type { PortfolioData } from '../data/portfolioData'
+import { ArrowUpRight } from './Icons'
+import { SectionHeader, TagList } from './ui'
 
-type Props = { data: typeof portfolioData }
+type Props = { data: PortfolioData }
 
 export default function ProjectsSection({ data }: Props) {
   return (
-    <section id="projects" className="py-14 bg-white border-t border-gray-200">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-8">
-          <span className="text-xs font-semibold tracking-widest text-violet-600 uppercase">Portfolio</span>
-          <h2 className="text-2xl font-bold text-gray-900 mt-1">Proyek Unggulan</h2>
-        </div>
+    <section id="projects" className="px-5 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader title="Proyek" note={`${data.projects.length} proyek pilihan`} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {data.projects.map((project, i) => (
-            <div
-              key={i}
-              className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-violet-200 transition-all duration-300 group"
-            >
-              {/* Gradient header */}
-              <div className={`h-2 bg-gradient-to-r ${project.color}`} />
+        <div className="grid gap-5 md:grid-cols-2">
+          {data.projects.map((project) => {
+            const [primary] = project.links
+            return (
+              <article
+                key={project.name}
+                className={`reveal glass float group relative flex flex-col rounded-3xl p-6 sm:p-7 ${
+                  primary ? 'float-hover hover:bg-white/55' : ''
+                }`}
+              >
+                <p className="font-mono text-xs text-ink-mute">{project.role}</p>
 
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{project.icon}</span>
-                    <h3 className="text-base font-bold text-gray-900 group-hover:text-violet-600 transition-colors">
-                      {project.name}
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-sm text-gray-600 leading-relaxed mb-4">{project.description}</p>
-
-                <div className="flex items-center justify-between">
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Link */}
-                  {project.link != '' ? (
+                <h3 className="mt-5 font-serif text-[2rem] leading-[1.05] text-ink sm:text-[2.25rem]">
+                  {primary ? (
+                    // seluruh kartu bisa diklik lewat ::after; link lain di bawah ditaruh di atasnya (z-10)
                     <a
-                      href={project.link}
-                      className="flex items-center gap-1 text-xs font-semibold text-violet-600 hover:text-violet-800 transition-colors ml-2 flex-shrink-0"
+                      href={primary.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors duration-200 group-hover:text-cobalt after:absolute after:inset-0 after:rounded-3xl"
                     >
-                      Lihat
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
+                      {project.name}
                     </a>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
 
+                <p className="mt-3 text-[15px] leading-relaxed text-pretty text-ink-soft">{project.description}</p>
+
+                <div className="mt-auto pt-6">
+                  <TagList tags={project.tags} />
+
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-4 font-mono text-xs">
+                    {project.links.length > 0 ? (
+                      project.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="relative z-10 inline-flex items-center gap-1 text-ink-soft underline decoration-ink/15 underline-offset-4 transition-colors hover:text-cobalt hover:decoration-cobalt"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="size-3" />
+                        </a>
+                      ))
+                    ) : (
+                      <span className="text-ink-mute">{project.note}</span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
